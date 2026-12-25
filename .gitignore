@@ -1,0 +1,15 @@
+node_modules
+dist
+.next
+.env
+.env.*
+!.env.example
+*.log
+coverage
+*.tsbuildinfo
+next-env.d.ts
+storage
+backups/*.enc
+deploy/.env
+deploy/.admin-created
+deploy/rclone/

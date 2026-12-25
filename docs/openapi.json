@@ -1,0 +1,4863 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/health/live": {
+      "get": {
+        "operationId": "HealthController_live",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "The process is running",
+        "tags": [
+          "Health",
+          "public"
+        ]
+      }
+    },
+    "/health/ready": {
+      "get": {
+        "operationId": "HealthController_ready",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "The process can serve requests: database and Redis both answer",
+        "tags": [
+          "Health",
+          "public"
+        ]
+      }
+    },
+    "/health/tls": {
+      "get": {
+        "operationId": "HealthController_tls",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Whether a web address belongs to this platform",
+        "tags": [
+          "Health",
+          "public"
+        ]
+      }
+    },
+    "/v1/platform/auth/login": {
+      "post": {
+        "operationId": "PlatformAuthController_login",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "password": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  }
+                },
+                "required": [
+                  "email",
+                  "password"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "summary": "Platform staff: check the password. A code is still needed afterwards.",
+        "tags": [
+          "PlatformAuth",
+          "public"
+        ]
+      }
+    },
+    "/v1/platform/auth/me": {
+      "get": {
+        "operationId": "PlatformAuthController_me",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Who is signed in, and whether a code is still needed",
+        "tags": [
+          "PlatformAuth",
+          "platform"
+        ]
+      }
+    },
+    "/v1/platform/auth/mfa/setup": {
+      "post": {
+        "operationId": "PlatformAuthController_setup",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Create the secret for an authenticator app. Refused once two-step sign-in is on.",
+        "tags": [
+          "PlatformAuth",
+          "platform"
+        ]
+      }
+    },
+    "/v1/platform/auth/mfa/verify": {
+      "post": {
+        "operationId": "PlatformAuthController_verify",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "code": {
+                    "type": "string",
+                    "minLength": 6,
+                    "maxLength": 40
+                  }
+                },
+                "required": [
+                  "code"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Finish signing in with a code from the app or a recovery code",
+        "tags": [
+          "PlatformAuth",
+          "platform"
+        ]
+      }
+    },
+    "/v1/platform/auth/logout": {
+      "post": {
+        "operationId": "PlatformAuthController_logout",
+        "parameters": [],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "summary": "Sign out",
+        "tags": [
+          "PlatformAuth",
+          "platform"
+        ]
+      }
+    },
+    "/v1/platform/overview": {
+      "get": {
+        "operationId": "TenantsController_overview",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Real totals for the platform company",
+        "tags": [
+          "Tenants",
+          "platform"
+        ]
+      }
+    },
+    "/v1/platform/tenants": {
+      "get": {
+        "operationId": "TenantsController_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Search and filter merchants",
+        "tags": [
+          "Tenants",
+          "platform"
+        ]
+      },
+      "post": {
+        "operationId": "TenantsController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 120
+                  },
+                  "slug": {
+                    "type": "string",
+                    "pattern": "^(?!pos-)[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$"
+                  },
+                  "category": {
+                    "nullable": true,
+                    "type": "string",
+                    "enum": [
+                      "fashion",
+                      "cosmetics",
+                      "restaurant",
+                      "cafe",
+                      "accessories",
+                      "technology",
+                      "general"
+                    ]
+                  },
+                  "ownerName": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 120
+                  },
+                  "username": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9][a-z0-9._-]{2,31}$"
+                  },
+                  "phone": {
+                    "type": "string",
+                    "maxLength": 40
+                  },
+                  "email": {
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 200,
+                    "format": "email",
+                    "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                  },
+                  "planId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "billingCycle": {
+                    "type": "string",
+                    "enum": [
+                      "trial",
+                      "monthly",
+                      "annual"
+                    ]
+                  },
+                  "notes": {
+                    "default": "",
+                    "type": "string",
+                    "maxLength": 2000
+                  }
+                },
+                "required": [
+                  "name",
+                  "slug",
+                  "ownerName",
+                  "username",
+                  "phone",
+                  "planId",
+                  "billingCycle"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Create a merchant. The temporary password is shown once.",
+        "tags": [
+          "Tenants",
+          "platform"
+        ]
+      }
+    },
+    "/v1/platform/tenants/{id}": {
+      "get": {
+        "operationId": "TenantsController_detail",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "One merchant: subscription, payments and platform history",
+        "tags": [
+          "Tenants",
+          "platform"
+        ]
+      }
+    },
+    "/v1/platform/tenants/{id}/suspend": {
+      "post": {
+        "operationId": "TenantsController_suspend",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 500
+                  }
+                },
+                "required": [
+                  "reason"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "summary": "Suspend a merchant and sign everyone out. Data is kept.",
+        "tags": [
+          "Tenants",
+          "platform"
+        ]
+      }
+    },
+    "/v1/platform/tenants/{id}/reactivate": {
+      "post": {
+        "operationId": "TenantsController_reactivate",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 500
+                  }
+                },
+                "required": [
+                  "reason"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "summary": "Lift a suspension",
+        "tags": [
+          "Tenants",
+          "platform"
+        ]
+      }
+    },
+    "/v1/platform/tenants/{id}/extend": {
+      "post": {
+        "operationId": "TenantsController_extend",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "days": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 365
+                  },
+                  "reason": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 500
+                  }
+                },
+                "required": [
+                  "days",
+                  "reason"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "summary": "Add free days",
+        "tags": [
+          "Tenants",
+          "platform"
+        ]
+      }
+    },
+    "/v1/platform/tenants/{id}/renew": {
+      "post": {
+        "operationId": "TenantsController_renew",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "billingCycle": {
+                    "type": "string",
+                    "enum": [
+                      "monthly",
+                      "annual"
+                    ]
+                  },
+                  "planId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "amount": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000000000
+                  },
+                  "method": {
+                    "type": "string",
+                    "enum": [
+                      "cash",
+                      "bank_transfer",
+                      "mobile_wallet",
+                      "other"
+                    ]
+                  },
+                  "reference": {
+                    "default": "",
+                    "type": "string",
+                    "maxLength": 120
+                  },
+                  "idempotencyKey": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  }
+                },
+                "required": [
+                  "billingCycle",
+                  "planId",
+                  "amount",
+                  "method",
+                  "idempotencyKey"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "summary": "Record a payment and renew. Sending the same request twice records it once.",
+        "tags": [
+          "Tenants",
+          "platform"
+        ]
+      }
+    },
+    "/v1/platform/tenants/{id}/reset-owner-password": {
+      "post": {
+        "operationId": "TenantsController_resetOwner",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 500
+                  }
+                },
+                "required": [
+                  "reason"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Give the owner a new temporary password and sign them out",
+        "tags": [
+          "Tenants",
+          "platform"
+        ]
+      }
+    },
+    "/v1/platform/plans": {
+      "get": {
+        "operationId": "TenantsController_plans",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Subscription plans",
+        "tags": [
+          "Tenants",
+          "platform"
+        ]
+      },
+      "post": {
+        "operationId": "TenantsController_createPlan",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "code": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9_]{2,40}$"
+                  },
+                  "nameAr": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 80
+                  },
+                  "nameEn": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 80
+                  },
+                  "monthlyPrice": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000000000
+                  },
+                  "annualPrice": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000000000
+                  },
+                  "trialDays": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 365
+                  },
+                  "graceDays": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 90
+                  },
+                  "maxProducts": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "enum": [
+                          ""
+                        ]
+                      },
+                      {
+                        "type": "string",
+                        "nullable": true,
+                        "enum": [
+                          null
+                        ]
+                      },
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 10000000
+                      }
+                    ]
+                  },
+                  "maxEmployees": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "enum": [
+                          ""
+                        ]
+                      },
+                      {
+                        "type": "string",
+                        "nullable": true,
+                        "enum": [
+                          null
+                        ]
+                      },
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 10000000
+                      }
+                    ]
+                  },
+                  "maxBranches": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "enum": [
+                          ""
+                        ]
+                      },
+                      {
+                        "type": "string",
+                        "nullable": true,
+                        "enum": [
+                          null
+                        ]
+                      },
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 10000000
+                      }
+                    ]
+                  },
+                  "maxStorageMb": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "enum": [
+                          ""
+                        ]
+                      },
+                      {
+                        "type": "string",
+                        "nullable": true,
+                        "enum": [
+                          null
+                        ]
+                      },
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 10000000
+                      }
+                    ]
+                  },
+                  "customDomain": {
+                    "default": false,
+                    "type": "boolean"
+                  },
+                  "isActive": {
+                    "default": true,
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "code",
+                  "nameAr",
+                  "nameEn",
+                  "monthlyPrice",
+                  "annualPrice",
+                  "trialDays",
+                  "graceDays"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Add a plan",
+        "tags": [
+          "Tenants",
+          "platform"
+        ]
+      }
+    },
+    "/v1/platform/plans/{id}": {
+      "patch": {
+        "operationId": "TenantsController_updatePlan",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "code": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9_]{2,40}$"
+                  },
+                  "nameAr": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 80
+                  },
+                  "nameEn": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 80
+                  },
+                  "monthlyPrice": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000000000
+                  },
+                  "annualPrice": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000000000
+                  },
+                  "trialDays": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 365
+                  },
+                  "graceDays": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 90
+                  },
+                  "maxProducts": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "enum": [
+                          ""
+                        ]
+                      },
+                      {
+                        "type": "string",
+                        "nullable": true,
+                        "enum": [
+                          null
+                        ]
+                      },
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 10000000
+                      }
+                    ]
+                  },
+                  "maxEmployees": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "enum": [
+                          ""
+                        ]
+                      },
+                      {
+                        "type": "string",
+                        "nullable": true,
+                        "enum": [
+                          null
+                        ]
+                      },
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 10000000
+                      }
+                    ]
+                  },
+                  "maxBranches": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "enum": [
+                          ""
+                        ]
+                      },
+                      {
+                        "type": "string",
+                        "nullable": true,
+                        "enum": [
+                          null
+                        ]
+                      },
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 10000000
+                      }
+                    ]
+                  },
+                  "maxStorageMb": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "enum": [
+                          ""
+                        ]
+                      },
+                      {
+                        "type": "string",
+                        "nullable": true,
+                        "enum": [
+                          null
+                        ]
+                      },
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 10000000
+                      }
+                    ]
+                  },
+                  "customDomain": {
+                    "default": false,
+                    "type": "boolean"
+                  },
+                  "isActive": {
+                    "default": true,
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "code",
+                  "nameAr",
+                  "nameEn",
+                  "monthlyPrice",
+                  "annualPrice",
+                  "trialDays",
+                  "graceDays"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "summary": "Change a plan. Existing payments keep the amount that was paid.",
+        "tags": [
+          "Tenants",
+          "platform"
+        ]
+      }
+    },
+    "/v1/auth/login": {
+      "post": {
+        "operationId": "TenantAuthController_login",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "business": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 60
+                  },
+                  "username": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 60
+                  },
+                  "password": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  }
+                },
+                "required": [
+                  "business",
+                  "username",
+                  "password"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "summary": "Sign in with business code, username and password",
+        "tags": [
+          "TenantAuth",
+          "public"
+        ]
+      }
+    },
+    "/v1/auth/me": {
+      "get": {
+        "operationId": "TenantAuthController_me",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Who is signed in, what they may do, and the state of the subscription",
+        "tags": [
+          "TenantAuth",
+          "tenant"
+        ]
+      }
+    },
+    "/v1/auth/change-password": {
+      "post": {
+        "operationId": "TenantAuthController_changePassword",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "currentPassword": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "newPassword": {
+                    "type": "string",
+                    "minLength": 10,
+                    "maxLength": 200
+                  }
+                },
+                "required": [
+                  "currentPassword",
+                  "newPassword"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "summary": "Change your password. Every other session is signed out.",
+        "tags": [
+          "TenantAuth",
+          "tenant"
+        ]
+      }
+    },
+    "/v1/auth/logout": {
+      "post": {
+        "operationId": "TenantAuthController_logout",
+        "parameters": [],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "summary": "Sign out",
+        "tags": [
+          "TenantAuth",
+          "tenant"
+        ]
+      }
+    },
+    "/v1/employees": {
+      "get": {
+        "operationId": "TeamController_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Everyone with an account in this business",
+        "tags": [
+          "Team",
+          "tenant"
+        ]
+      },
+      "post": {
+        "operationId": "TeamController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "fullName": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 120
+                  },
+                  "username": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9][a-z0-9._-]{2,31}$"
+                  },
+                  "phone": {
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 40
+                  },
+                  "roleIds": {
+                    "minItems": 1,
+                    "maxItems": 10,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    }
+                  }
+                },
+                "required": [
+                  "fullName",
+                  "username",
+                  "roleIds"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Add an employee. The temporary password is shown once.",
+        "tags": [
+          "Team",
+          "tenant"
+        ]
+      }
+    },
+    "/v1/employees/{id}": {
+      "patch": {
+        "operationId": "TeamController_update",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "fullName": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 120
+                  },
+                  "phone": {
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 40
+                  },
+                  "roleIds": {
+                    "minItems": 1,
+                    "maxItems": 10,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    }
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "active",
+                      "disabled"
+                    ]
+                  }
+                },
+                "required": [
+                  "fullName",
+                  "roleIds",
+                  "status"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "summary": "Change name, phone, roles or status. Disabling signs the person out at once.",
+        "tags": [
+          "Team",
+          "tenant"
+        ]
+      }
+    },
+    "/v1/employees/{id}/reset-password": {
+      "post": {
+        "operationId": "TeamController_reset",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Give a new temporary password and sign the person out",
+        "tags": [
+          "Team",
+          "tenant"
+        ]
+      }
+    },
+    "/v1/employees/{id}/sign-out": {
+      "post": {
+        "operationId": "TeamController_signOut",
+        "parameters": [],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "summary": "End all of a person's sessions",
+        "tags": [
+          "Team",
+          "tenant"
+        ]
+      }
+    },
+    "/v1/roles": {
+      "get": {
+        "operationId": "TeamController_roles",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Roles and what each one allows",
+        "tags": [
+          "Team",
+          "tenant"
+        ]
+      },
+      "post": {
+        "operationId": "TeamController_createRole",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "nameAr": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 60
+                  },
+                  "nameEn": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 60
+                  },
+                  "permissions": {
+                    "maxItems": 100,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "products.view",
+                        "products.create",
+                        "products.edit",
+                        "products.delete",
+                        "products.view_cost",
+                        "products.edit_price",
+                        "inventory.view",
+                        "inventory.manage",
+                        "sales.create",
+                        "sales.discount",
+                        "sales.return",
+                        "sales.cancel",
+                        "receipts.print",
+                        "receipts.reprint",
+                        "shifts.open",
+                        "shifts.close",
+                        "shifts.view_all",
+                        "cash.expense",
+                        "cash.withdraw",
+                        "finance.view_reports",
+                        "finance.manage",
+                        "kitchen.manage",
+                        "orders.view",
+                        "orders.manage",
+                        "customers.view",
+                        "customers.manage",
+                        "employees.view",
+                        "employees.manage",
+                        "store.design",
+                        "settings.manage",
+                        "data.export",
+                        "audit.view",
+                        "approvals.decide"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "nameAr",
+                  "nameEn",
+                  "permissions"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Create a role",
+        "tags": [
+          "Team",
+          "tenant"
+        ]
+      }
+    },
+    "/v1/roles/{id}": {
+      "patch": {
+        "operationId": "TeamController_updateRole",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "nameAr": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 60
+                  },
+                  "nameEn": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 60
+                  },
+                  "permissions": {
+                    "maxItems": 100,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "products.view",
+                        "products.create",
+                        "products.edit",
+                        "products.delete",
+                        "products.view_cost",
+                        "products.edit_price",
+                        "inventory.view",
+                        "inventory.manage",
+                        "sales.create",
+                        "sales.discount",
+                        "sales.return",
+                        "sales.cancel",
+                        "receipts.print",
+                        "receipts.reprint",
+                        "shifts.open",
+                        "shifts.close",
+                        "shifts.view_all",
+                        "cash.expense",
+                        "cash.withdraw",
+                        "finance.view_reports",
+                        "finance.manage",
+                        "kitchen.manage",
+                        "orders.view",
+                        "orders.manage",
+                        "customers.view",
+                        "customers.manage",
+                        "employees.view",
+                        "employees.manage",
+                        "store.design",
+                        "settings.manage",
+                        "data.export",
+                        "audit.view",
+                        "approvals.decide"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "nameAr",
+                  "nameEn",
+                  "permissions"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "summary": "Change a role. It takes effect on the next request of everyone who has it.",
+        "tags": [
+          "Team",
+          "tenant"
+        ]
+      },
+      "delete": {
+        "operationId": "TeamController_deleteRole",
+        "parameters": [],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "summary": "Delete a role nobody has",
+        "tags": [
+          "Team",
+          "tenant"
+        ]
+      }
+    },
+    "/v1/overview": {
+      "get": {
+        "operationId": "BusinessController_overview",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Counts for the home page, taken from this business only",
+        "tags": [
+          "Business",
+          "tenant"
+        ]
+      }
+    },
+    "/v1/settings": {
+      "get": {
+        "operationId": "BusinessController_settings",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Business information",
+        "tags": [
+          "Business",
+          "tenant"
+        ]
+      },
+      "patch": {
+        "operationId": "BusinessController_save",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "nameAr": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 120
+                  },
+                  "nameEn": {
+                    "default": "",
+                    "type": "string",
+                    "maxLength": 120
+                  },
+                  "description": {
+                    "default": "",
+                    "type": "string",
+                    "maxLength": 1000
+                  },
+                  "phone": {
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 40
+                  },
+                  "whatsapp": {
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 40
+                  },
+                  "governorate": {
+                    "nullable": true,
+                    "type": "string",
+                    "enum": [
+                      "baghdad",
+                      "basra",
+                      "nineveh",
+                      "erbil",
+                      "sulaymaniyah",
+                      "duhok",
+                      "halabja",
+                      "kirkuk",
+                      "anbar",
+                      "babil",
+                      "karbala",
+                      "najaf",
+                      "diyala",
+                      "wasit",
+                      "saladin",
+                      "qadisiyyah",
+                      "maysan",
+                      "dhi_qar",
+                      "muthanna"
+                    ]
+                  },
+                  "address": {
+                    "default": "",
+                    "type": "string",
+                    "maxLength": 300
+                  },
+                  "version": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "nameAr",
+                  "version"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "summary": "Save business information. Refused if someone else saved first.",
+        "tags": [
+          "Business",
+          "tenant"
+        ]
+      }
+    },
+    "/v1/audit": {
+      "get": {
+        "operationId": "BusinessController_audit",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Activity log, newest first, with a tamper check",
+        "tags": [
+          "Business",
+          "tenant"
+        ]
+      }
+    },
+    "/v1/categories": {
+      "get": {
+        "operationId": "CatalogController_categories",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Product categories",
+        "tags": [
+          "Catalog",
+          "tenant"
+        ]
+      },
+      "post": {
+        "operationId": "CatalogController_addCategory",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "nameAr": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "nameEn": {
+                    "default": "",
+                    "type": "string",
+                    "maxLength": 80
+                  },
+                  "sort": {
+                    "default": 0,
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9999
+                  },
+                  "isVisible": {
+                    "default": true,
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "nameAr"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Add a category",
+        "tags": [
+          "Catalog",
+          "tenant"
+        ]
+      }
+    },
+    "/v1/categories/{id}": {
+      "patch": {
+        "operationId": "CatalogController_editCategory",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "nameAr": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "nameEn": {
+                    "default": "",
+                    "type": "string",
+                    "maxLength": 80
+                  },
+                  "sort": {
+                    "default": 0,
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9999
+                  },
+                  "isVisible": {
+                    "default": true,
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "nameAr"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "summary": "Change a category",
+        "tags": [
+          "Catalog",
+          "tenant"
+        ]
+      },
+      "delete": {
+        "operationId": "CatalogController_removeCategory",
+        "parameters": [],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "summary": "Remove a category. Its products stay, without a category.",
+        "tags": [
+          "Catalog",
+          "tenant"
+        ]
+      }
+    },
+    "/v1/products": {
+      "get": {
+        "operationId": "CatalogController_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Search products by name, SKU or barcode",
+        "tags": [
+          "Catalog",
+          "tenant"
+        ]
+      },
+      "post": {
+        "operationId": "CatalogController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "nameAr": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  },
+                  "nameEn": {
+                    "default": "",
+                    "type": "string",
+                    "maxLength": 160
+                  },
+                  "descriptionAr": {
+                    "default": "",
+                    "type": "string",
+                    "maxLength": 4000
+                  },
+                  "descriptionEn": {
+                    "default": "",
+                    "type": "string",
+                    "maxLength": 4000
+                  },
+                  "categoryId": {
+                    "nullable": true,
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "unit": {
+                    "default": "piece",
+                    "type": "string",
+                    "enum": [
+                      "piece",
+                      "kg",
+                      "g",
+                      "l",
+                      "ml",
+                      "m",
+                      "box",
+                      "pack"
+                    ]
+                  },
+                  "status": {
+                    "default": "active",
+                    "type": "string",
+                    "enum": [
+                      "draft",
+                      "active"
+                    ]
+                  },
+                  "visibleInPos": {
+                    "default": true,
+                    "type": "boolean"
+                  },
+                  "visibleInStore": {
+                    "default": true,
+                    "type": "boolean"
+                  },
+                  "isFeatured": {
+                    "default": false,
+                    "type": "boolean"
+                  },
+                  "tracksStock": {
+                    "default": true,
+                    "type": "boolean"
+                  },
+                  "warrantyMonths": {
+                    "nullable": true,
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 240
+                  },
+                  "attributes": {
+                    "default": {},
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "string",
+                      "maxLength": 200
+                    }
+                  },
+                  "variants": {
+                    "minItems": 1,
+                    "maxItems": 100,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        },
+                        "title": {
+                          "default": "",
+                          "type": "string",
+                          "maxLength": 80
+                        },
+                        "options": {
+                          "default": {},
+                          "type": "object",
+                          "additionalProperties": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 40
+                          }
+                        },
+                        "sku": {
+                          "default": "",
+                          "type": "string",
+                          "maxLength": 60
+                        },
+                        "barcode": {
+                          "default": "",
+                          "type": "string",
+                          "maxLength": 48
+                        },
+                        "sellingPrice": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 1000000000000
+                        },
+                        "discountPrice": {
+                          "nullable": true,
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 1000000000000
+                        },
+                        "reorderLevel": {
+                          "default": 0,
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 10000000
+                        },
+                        "isActive": {
+                          "default": true,
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "sellingPrice"
+                      ]
+                    }
+                  },
+                  "tracksSerials": {
+                    "default": false,
+                    "type": "boolean"
+                  },
+                  "tracksBatches": {
+                    "default": false,
+                    "type": "boolean"
+                  },
+                  "addonGroupIds": {
+                    "default": [],
+                    "maxItems": 20,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    }
+                  }
+                },
+                "required": [
+                  "nameAr",
+                  "variants"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Add a product",
+        "tags": [
+          "Catalog",
+          "tenant"
+        ]
+      }
+    },
+    "/v1/products/{id}": {
+      "get": {
+        "operationId": "CatalogController_one",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "One product",
+        "tags": [
+          "Catalog",
+          "tenant"
+        ]
+      },
+      "patch": {
+        "operationId": "CatalogController_update",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "nameAr": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  },
+                  "nameEn": {
+                    "default": "",
+                    "type": "string",
+                    "maxLength": 160
+                  },
+                  "descriptionAr": {
+                    "default": "",
+                    "type": "string",
+                    "maxLength": 4000
+                  },
+                  "descriptionEn": {
+                    "default": "",
+                    "type": "string",
+                    "maxLength": 4000
+                  },
+                  "categoryId": {
+                    "nullable": true,
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "unit": {
+                    "default": "piece",
+                    "type": "string",
+                    "enum": [
+                      "piece",
+                      "kg",
+                      "g",
+                      "l",
+                      "ml",
+                      "m",
+                      "box",
+                      "pack"
+                    ]
+                  },
+                  "status": {
+                    "default": "active",
+                    "type": "string",
+                    "enum": [
+                      "draft",
+                      "active"
+                    ]
+                  },
+                  "visibleInPos": {
+                    "default": true,
+                    "type": "boolean"
+                  },
+                  "visibleInStore": {
+                    "default": true,
+                    "type": "boolean"
+                  },
+                  "isFeatured": {
+                    "default": false,
+                    "type": "boolean"
+                  },
+                  "tracksStock": {
+                    "default": true,
+                    "type": "boolean"
+                  },
+                  "warrantyMonths": {
+                    "nullable": true,
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 240
+                  },
+                  "attributes": {
+                    "default": {},
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "string",
+                      "maxLength": 200
+                    }
+                  },
+                  "variants": {
+                    "minItems": 1,
+                    "maxItems": 100,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        },
+                        "title": {
+                          "default": "",
+                          "type": "string",
+                          "maxLength": 80
+                        },
+                        "options": {
+                          "default": {},
+                          "type": "object",
+                          "additionalProperties": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 40
+                          }
+                        },
+                        "sku": {
+                          "default": "",
+                          "type": "string",
+                          "maxLength": 60
+                        },
+                        "barcode": {
+                          "default": "",
+                          "type": "string",
+                          "maxLength": 48
+                        },
+                        "sellingPrice": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 1000000000000
+                        },
+                        "discountPrice": {
+                          "nullable": true,
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 1000000000000
+                        },
+                        "reorderLevel": {
+                          "default": 0,
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 10000000
+                        },
+                        "isActive": {
+                          "default": true,
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "sellingPrice"
+                      ]
+                    }
+                  },
+                  "tracksSerials": {
+                    "default": false,
+                    "type": "boolean"
+                  },
+                  "tracksBatches": {
+                    "default": false,
+                    "type": "boolean"
+                  },
+                  "addonGroupIds": {
+                    "default": [],
+                    "maxItems": 20,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    }
+                  }
+                },
+                "required": [
+                  "nameAr",
+                  "variants"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "summary": "Change a product. Changing a price needs its own permission.",
+        "tags": [
+          "Catalog",
+          "tenant"
+        ]
+      }
+    },
+    "/v1/products/bulk": {
+      "post": {
+        "operationId": "CatalogController_bulk",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "ids": {
+                    "minItems": 1,
+                    "maxItems": 500,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    }
+                  },
+                  "action": {
+                    "type": "string",
+                    "enum": [
+                      "activate",
+                      "draft",
+                      "archive",
+                      "restore",
+                      "category",
+                      "price"
+                    ]
+                  },
+                  "categoryId": {
+                    "nullable": true,
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "percent": {
+                    "default": 0,
+                    "type": "number",
+                    "minimum": -90,
+                    "maximum": 500
+                  }
+                },
+                "required": [
+                  "ids",
+                  "action"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Change many products at once",
+        "tags": [
+          "Catalog",
+          "tenant"
+        ]
+      }
+    },
+    "/v1/products/import": {
+      "post": {
+        "operationId": "CatalogController_import",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "rows": {
+                    "minItems": 1,
+                    "maxItems": 2000,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 160
+                        },
+                        "category": {
+                          "default": "",
+                          "type": "string",
+                          "maxLength": 80
+                        },
+                        "barcode": {
+                          "default": "",
+                          "type": "string",
+                          "maxLength": 48
+                        },
+                        "sku": {
+                          "default": "",
+                          "type": "string",
+                          "maxLength": 60
+                        },
+                        "price": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 1000000000000
+                        },
+                        "cost": {
+                          "default": 0,
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 1000000000000
+                        },
+                        "quantity": {
+                          "default": 0,
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 10000000
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "price"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "rows"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Import rows from a spreadsheet. Either all of them are saved or none.",
+        "tags": [
+          "Catalog",
+          "tenant"
+        ]
+      }
+    },
+    "/v1/variants/{id}/barcode": {
+      "post": {
+        "operationId": "CatalogController_makeBarcode",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Give a product without a barcode an in-store one",
+        "tags": [
+          "Catalog",
+          "tenant"
+        ]
+      }
+    },
+    "/v1/products/{id}/barcodes": {
+      "post": {
+        "operationId": "CatalogController_makeBarcodes",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Give every option of a product that has no barcode an in-store one",
+        "tags": [
+          "Catalog",
+          "tenant"
+        ]
+      }
+    },
+    "/v1/barcodes/{code}": {
+      "get": {
+        "operationId": "CatalogController_lookup",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Find a scanned code in this shop, then in the open product databases",
+        "tags": [
+          "Catalog",
+          "tenant"
+        ]
+      }
+    },
+    "/v1/products/{id}/images": {
+      "post": {
+        "operationId": "CatalogController_upload",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Upload a photo (JPEG, PNG, WebP or AVIF, up to 8 MB)",
+        "tags": [
+          "Catalog",
+          "tenant"
+        ]
+      }
+    },
+    "/v1/images/{id}": {
+      "delete": {
+        "operationId": "CatalogController_removeImage",
+        "parameters": [],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "summary": "Remove a photo",
+        "tags": [
+          "Catalog",
+          "tenant"
+        ]
+      }
+    },
+    "/v1/media/{tenant}/{file}": {
+      "get": {
+        "operationId": "CatalogController_media",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "A product photo",
+        "tags": [
+          "Catalog",
+          "public"
+        ]
+      }
+    },
+    "/v1/suppliers": {
+      "get": {
+        "operationId": "StockController_suppliers",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Suppliers and what is owed to each",
+        "tags": [
+          "Stock",
+          "tenant"
+        ]
+      },
+      "post": {
+        "operationId": "StockController_addSupplier",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 120
+                  },
+                  "phone": {
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 40
+                  },
+                  "address": {
+                    "default": "",
+                    "type": "string",
+                    "maxLength": 300
+                  },
+                  "notes": {
+                    "default": "",
+                    "type": "string",
+                    "maxLength": 1000
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Add a supplier",
+        "tags": [
+          "Stock",
+          "tenant"
+        ]
+      }
+    },
+    "/v1/suppliers/{id}": {
+      "patch": {
+        "operationId": "StockController_editSupplier",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 120
+                  },
+                  "phone": {
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 40
+                  },
+                  "address": {
+                    "default": "",
+                    "type": "string",
+                    "maxLength": 300
+                  },
+                  "notes": {
+                    "default": "",
+                    "type": "string",
+                    "maxLength": 1000
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "summary": "Change a supplier",
+        "tags": [
+          "Stock",
+          "tenant"
+        ]
+      }
+    },
+    "/v1/suppliers/{id}/pay": {
+      "post": {
+        "operationId": "StockController_pay",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "amount": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000000000
+                  }
+                },
+                "required": [
+                  "amount"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "summary": "Pay a supplier from the safe, oldest bill first",
+        "tags": [
+          "Stock",
+          "tenant"
+        ]
+      }
+    },
+    "/v1/stock/receive": {
+      "post": {
+        "operationId": "StockController_receive",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "supplierId": {
+                    "nullable": true,
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "reference": {
+                    "default": "",
+                    "type": "string",
+                    "maxLength": 80
+                  },
+                  "paid": {
+                    "default": 0,
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000000000
+                  },
+                  "idempotencyKey": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "items": {
+                    "minItems": 1,
+                    "maxItems": 500,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "variantId": {
+                          "type": "string",
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        },
+                        "quantity": {
+                          "type": "number",
+                          "minimum": 0,
+                          "exclusiveMinimum": true,
+                          "maximum": 10000000
+                        },
+                        "lineCost": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 1000000000000
+                        },
+                        "serials": {
+                          "maxItems": 500,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "maxLength": 80
+                          }
+                        },
+                        "batchNumber": {
+                          "default": "",
+                          "type": "string",
+                          "maxLength": 40
+                        },
+                        "expiresOn": {
+                          "nullable": true,
+                          "type": "string",
+                          "format": "date",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                        }
+                      },
+                      "required": [
+                        "variantId",
+                        "quantity",
+                        "lineCost"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "idempotencyKey",
+                  "items"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Receive goods. With a supplier it is a purchase; without one it is opening stock.",
+        "tags": [
+          "Stock",
+          "tenant"
+        ]
+      }
+    },
+    "/v1/stock/adjust": {
+      "post": {
+        "operationId": "StockController_adjust",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "variantId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "quantity": {
+                    "type": "number",
+                    "minimum": -10000000,
+                    "maximum": 10000000
+                  },
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "damage",
+                      "expiry",
+                      "adjustment",
+                      "count"
+                    ]
+                  },
+                  "reason": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 300
+                  },
+                  "serial": {
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 80
+                  },
+                  "batchId": {
+                    "nullable": true,
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  }
+                },
+                "required": [
+                  "variantId",
+                  "quantity",
+                  "kind",
+                  "reason"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "summary": "Correct stock after damage, expiry or a count",
+        "tags": [
+          "Stock",
+          "tenant"
+        ]
+      }
+    },
+    "/v1/serials": {
+      "get": {
+        "operationId": "StockController_serials",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Serial and IMEI numbers, where each device is, and its warranty",
+        "tags": [
+          "Stock",
+          "tenant"
+        ]
+      }
+    },
+    "/v1/stock/expiring": {
+      "get": {
+        "operationId": "StockController_expiring",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Batches that have expired or will within 90 days, soonest first",
+        "tags": [
+          "Stock",
+          "tenant"
+        ]
+      }
+    },
+    "/v1/stock/movements": {
+      "get": {
+        "operationId": "StockController_movements",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Every stock movement, newest first",
+        "tags": [
+          "Stock",
+          "tenant"
+        ]
+      }
+    },
+    "/v1/pos/start": {
+      "get": {
+        "operationId": "PosController_start",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Everything a till needs to begin: goods, registers, the open shift, held sales",
+        "tags": [
+          "Pos",
+          "tenant"
+        ]
+      }
+    },
+    "/v1/pos/pin": {
+      "post": {
+        "operationId": "PosController_pin",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "currentPassword": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "pin": {
+                    "type": "string",
+                    "pattern": "^\\d{4,8}$"
+                  }
+                },
+                "required": [
+                  "currentPassword",
+                  "pin"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "summary": "Set your own approval PIN",
+        "tags": [
+          "Pos",
+          "tenant"
+        ]
+      }
+    },
+    "/v1/pos/shifts": {
+      "post": {
+        "operationId": "PosController_open",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "registerId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "openingCash": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000000000
+                  },
+                  "notes": {
+                    "default": "",
+                    "type": "string",
+                    "maxLength": 300
+                  }
+                },
+                "required": [
+                  "registerId",
+                  "openingCash"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Open a shift on a register",
+        "tags": [
+          "Pos",
+          "tenant"
+        ]
+      },
+      "get": {
+        "operationId": "PosController_shifts",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Shifts, newest first",
+        "tags": [
+          "Pos",
+          "tenant"
+        ]
+      }
+    },
+    "/v1/pos/shifts/{id}/close": {
+      "post": {
+        "operationId": "PosController_close",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "countedCash": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000000000
+                  },
+                  "notes": {
+                    "default": "",
+                    "type": "string",
+                    "maxLength": 500
+                  }
+                },
+                "required": [
+                  "countedCash"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Count the drawer and close",
+        "tags": [
+          "Pos",
+          "tenant"
+        ]
+      }
+    },
+    "/v1/pos/cash": {
+      "post": {
+        "operationId": "PosController_cash",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "deposit",
+                      "withdrawal"
+                    ]
+                  },
+                  "amount": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000000000
+                  },
+                  "note": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 300
+                  },
+                  "approval": {
+                    "type": "object",
+                    "properties": {
+                      "username": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 60
+                      },
+                      "pin": {
+                        "type": "string",
+                        "pattern": "^\\d{4,8}$"
+                      }
+                    },
+                    "required": [
+                      "username",
+                      "pin"
+                    ]
+                  }
+                },
+                "required": [
+                  "kind",
+                  "amount",
+                  "note"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "summary": "Move cash between the drawer and the safe",
+        "tags": [
+          "Pos",
+          "tenant"
+        ]
+      }
+    },
+    "/v1/pos/sales": {
+      "post": {
+        "operationId": "PosController_sell",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "registerId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "idempotencyKey": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "customerPhone": {
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 40
+                  },
+                  "customerName": {
+                    "default": "",
+                    "type": "string",
+                    "maxLength": 120
+                  },
+                  "invoiceDiscount": {
+                    "default": 0,
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000000000
+                  },
+                  "cashReceived": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000000000
+                  },
+                  "expectedTotal": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000000000
+                  },
+                  "approval": {
+                    "type": "object",
+                    "properties": {
+                      "username": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 60
+                      },
+                      "pin": {
+                        "type": "string",
+                        "pattern": "^\\d{4,8}$"
+                      }
+                    },
+                    "required": [
+                      "username",
+                      "pin"
+                    ]
+                  },
+                  "heldId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "service": {
+                    "default": "retail",
+                    "type": "string",
+                    "enum": [
+                      "retail",
+                      "dine_in",
+                      "takeaway"
+                    ]
+                  },
+                  "tableId": {
+                    "nullable": true,
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "billVersion": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  },
+                  "lines": {
+                    "minItems": 1,
+                    "maxItems": 200,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "variantId": {
+                          "type": "string",
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        },
+                        "quantity": {
+                          "type": "number",
+                          "minimum": 0,
+                          "exclusiveMinimum": true,
+                          "maximum": 10000000
+                        },
+                        "discount": {
+                          "default": 0,
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 1000000000000
+                        },
+                        "addons": {
+                          "default": [],
+                          "maxItems": 30,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "format": "uuid",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                          }
+                        },
+                        "note": {
+                          "default": "",
+                          "type": "string",
+                          "maxLength": 120
+                        },
+                        "serial": {
+                          "nullable": true,
+                          "type": "string",
+                          "maxLength": 80
+                        }
+                      },
+                      "required": [
+                        "variantId",
+                        "quantity"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "registerId",
+                  "idempotencyKey",
+                  "cashReceived",
+                  "expectedTotal",
+                  "lines"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Complete a cash sale. The server sets every price and total itself.",
+        "tags": [
+          "Pos",
+          "tenant"
+        ]
+      },
+      "get": {
+        "operationId": "PosController_sales",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Recent sales; a number finds one sale",
+        "tags": [
+          "Pos",
+          "tenant"
+        ]
+      }
+    },
+    "/v1/pos/sales/{id}": {
+      "get": {
+        "operationId": "PosController_sale",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "One sale with what can still be returned",
+        "tags": [
+          "Pos",
+          "tenant"
+        ]
+      }
+    },
+    "/v1/pos/sales/{id}/printed": {
+      "post": {
+        "operationId": "PosController_printed",
+        "parameters": [],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "summary": "Record that a receipt was printed. A second copy needs permission to reprint.",
+        "tags": [
+          "Pos",
+          "tenant"
+        ]
+      }
+    },
+    "/v1/pos/returns": {
+      "post": {
+        "operationId": "PosController_giveBack",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "saleId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "registerId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "idempotencyKey": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "reason": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 300
+                  },
+                  "approval": {
+                    "type": "object",
+                    "properties": {
+                      "username": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 60
+                      },
+                      "pin": {
+                        "type": "string",
+                        "pattern": "^\\d{4,8}$"
+                      }
+                    },
+                    "required": [
+                      "username",
+                      "pin"
+                    ]
+                  },
+                  "items": {
+                    "minItems": 1,
+                    "maxItems": 200,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "saleItemId": {
+                          "type": "string",
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        },
+                        "quantity": {
+                          "type": "number",
+                          "minimum": 0,
+                          "exclusiveMinimum": true,
+                          "maximum": 10000000
+                        },
+                        "restock": {
+                          "default": true,
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "saleItemId",
+                        "quantity"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "saleId",
+                  "registerId",
+                  "idempotencyKey",
+                  "reason",
+                  "items"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Return some or all of a sale. Needs the return permission or a manager.",
+        "tags": [
+          "Pos",
+          "tenant"
+        ]
+      }
+    },
+    "/v1/pos/held": {
+      "post": {
+        "operationId": "PosController_hold",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "registerId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "label": {
+                    "default": "",
+                    "type": "string",
+                    "maxLength": 80
+                  },
+                  "cart": {
+                    "type": "object",
+                    "properties": {
+                      "lines": {
+                        "minItems": 1,
+                        "maxItems": 200,
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "variantId": {
+                              "type": "string",
+                              "format": "uuid",
+                              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                            },
+                            "quantity": {
+                              "type": "number",
+                              "minimum": 0,
+                              "exclusiveMinimum": true,
+                              "maximum": 10000000
+                            },
+                            "discount": {
+                              "default": 0,
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 1000000000000
+                            },
+                            "addons": {
+                              "default": [],
+                              "maxItems": 30,
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "format": "uuid",
+                                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                              }
+                            },
+                            "note": {
+                              "default": "",
+                              "type": "string",
+                              "maxLength": 120
+                            },
+                            "serial": {
+                              "nullable": true,
+                              "type": "string",
+                              "maxLength": 80
+                            }
+                          },
+                          "required": [
+                            "variantId",
+                            "quantity"
+                          ]
+                        }
+                      },
+                      "invoiceDiscount": {
+                        "default": 0,
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 1000000000000
+                      }
+                    },
+                    "required": [
+                      "lines"
+                    ]
+                  }
+                },
+                "required": [
+                  "registerId",
+                  "cart"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Put a sale aside",
+        "tags": [
+          "Pos",
+          "tenant"
+        ]
+      }
+    },
+    "/v1/pos/held/{id}": {
+      "delete": {
+        "operationId": "PosController_drop",
+        "parameters": [],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "summary": "Drop a held sale",
+        "tags": [
+          "Pos",
+          "tenant"
+        ]
+      }
+    },
+    "/v1/tables": {
+      "get": {
+        "operationId": "DiningController_all",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Every table, including the ones out of use",
+        "tags": [
+          "Dining",
+          "tenant"
+        ]
+      },
+      "post": {
+        "operationId": "DiningController_add",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 40
+                  },
+                  "seats": {
+                    "nullable": true,
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100
+                  },
+                  "isActive": {
+                    "default": true,
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Add a table",
+        "tags": [
+          "Dining",
+          "tenant"
+        ]
+      }
+    },
+    "/v1/tables/{id}": {
+      "patch": {
+        "operationId": "DiningController_edit",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 40
+                  },
+                  "seats": {
+                    "nullable": true,
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100
+                  },
+                  "isActive": {
+                    "default": true,
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "summary": "Rename a table or take it out of use",
+        "tags": [
+          "Dining",
+          "tenant"
+        ]
+      }
+    },
+    "/v1/pos/tables": {
+      "get": {
+        "operationId": "DiningController_tables",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Tables and their open bills",
+        "tags": [
+          "Dining",
+          "tenant"
+        ]
+      }
+    },
+    "/v1/pos/bills": {
+      "post": {
+        "operationId": "DiningController_bill",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "tableId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "registerId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "version": {
+                    "nullable": true,
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  },
+                  "send": {
+                    "default": false,
+                    "type": "boolean"
+                  },
+                  "cart": {
+                    "type": "object",
+                    "properties": {
+                      "lines": {
+                        "maxItems": 200,
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "variantId": {
+                              "type": "string",
+                              "format": "uuid",
+                              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                            },
+                            "quantity": {
+                              "type": "number",
+                              "minimum": 0,
+                              "exclusiveMinimum": true,
+                              "maximum": 10000000
+                            },
+                            "discount": {
+                              "default": 0,
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 1000000000000
+                            },
+                            "addons": {
+                              "default": [],
+                              "maxItems": 30,
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "format": "uuid",
+                                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                              }
+                            },
+                            "note": {
+                              "default": "",
+                              "type": "string",
+                              "maxLength": 120
+                            },
+                            "serial": {
+                              "nullable": true,
+                              "type": "string",
+                              "maxLength": 80
+                            }
+                          },
+                          "required": [
+                            "variantId",
+                            "quantity"
+                          ]
+                        }
+                      },
+                      "invoiceDiscount": {
+                        "default": 0,
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 1000000000000
+                      }
+                    },
+                    "required": [
+                      "lines"
+                    ]
+                  }
+                },
+                "required": [
+                  "tableId",
+                  "registerId",
+                  "cart"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Save what a table ordered and, if asked, tell the kitchen what changed",
+        "tags": [
+          "Dining",
+          "tenant"
+        ]
+      }
+    },
+    "/v1/pos/bills/{id}/move": {
+      "post": {
+        "operationId": "DiningController_move",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "tableId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  }
+                },
+                "required": [
+                  "tableId"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "summary": "Move an open bill to a free table",
+        "tags": [
+          "Dining",
+          "tenant"
+        ]
+      }
+    },
+    "/v1/pos/kitchen": {
+      "get": {
+        "operationId": "DiningController_kitchen",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Tickets the kitchen is working on",
+        "tags": [
+          "Dining",
+          "tenant"
+        ]
+      }
+    },
+    "/v1/pos/kitchen/{id}": {
+      "post": {
+        "operationId": "DiningController_step",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "queued",
+                      "preparing",
+                      "ready",
+                      "served"
+                    ]
+                  }
+                },
+                "required": [
+                  "status"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "summary": "Move a ticket along: preparing, ready, served",
+        "tags": [
+          "Dining",
+          "tenant"
+        ]
+      }
+    },
+    "/v1/addons": {
+      "get": {
+        "operationId": "DiningController_groups",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Add-on groups and their prices",
+        "tags": [
+          "Dining",
+          "tenant"
+        ]
+      },
+      "post": {
+        "operationId": "DiningController_addGroup",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "nameAr": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "nameEn": {
+                    "default": "",
+                    "type": "string",
+                    "maxLength": 80
+                  },
+                  "min": {
+                    "default": 0,
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 30
+                  },
+                  "max": {
+                    "default": 1,
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 30
+                  },
+                  "choices": {
+                    "minItems": 1,
+                    "maxItems": 40,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        },
+                        "nameAr": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 80
+                        },
+                        "nameEn": {
+                          "default": "",
+                          "type": "string",
+                          "maxLength": 80
+                        },
+                        "price": {
+                          "default": 0,
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 1000000000000
+                        },
+                        "isActive": {
+                          "default": true,
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "nameAr"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "nameAr",
+                  "choices"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Add a group of add-ons",
+        "tags": [
+          "Dining",
+          "tenant"
+        ]
+      }
+    },
+    "/v1/addons/{id}": {
+      "patch": {
+        "operationId": "DiningController_editGroup",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "nameAr": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "nameEn": {
+                    "default": "",
+                    "type": "string",
+                    "maxLength": 80
+                  },
+                  "min": {
+                    "default": 0,
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 30
+                  },
+                  "max": {
+                    "default": 1,
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 30
+                  },
+                  "choices": {
+                    "minItems": 1,
+                    "maxItems": 40,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        },
+                        "nameAr": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 80
+                        },
+                        "nameEn": {
+                          "default": "",
+                          "type": "string",
+                          "maxLength": 80
+                        },
+                        "price": {
+                          "default": 0,
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 1000000000000
+                        },
+                        "isActive": {
+                          "default": true,
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "nameAr"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "nameAr",
+                  "choices"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "summary": "Change a group of add-ons or its prices",
+        "tags": [
+          "Dining",
+          "tenant"
+        ]
+      },
+      "delete": {
+        "operationId": "DiningController_removeGroup",
+        "parameters": [],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "summary": "Remove a group from every product",
+        "tags": [
+          "Dining",
+          "tenant"
+        ]
+      }
+    },
+    "/v1/orders": {
+      "get": {
+        "operationId": "ManageController_orders",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Online orders",
+        "tags": [
+          "Manage",
+          "tenant"
+        ]
+      }
+    },
+    "/v1/orders/{id}": {
+      "get": {
+        "operationId": "ManageController_order",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "One order",
+        "tags": [
+          "Manage",
+          "tenant"
+        ]
+      }
+    },
+    "/v1/orders/{id}/step": {
+      "post": {
+        "operationId": "ManageController_step",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "to": {
+                    "type": "string",
+                    "enum": [
+                      "pending_confirmation",
+                      "confirmed",
+                      "preparing",
+                      "out_for_delivery",
+                      "delivered",
+                      "cancelled",
+                      "failed_delivery",
+                      "returned"
+                    ]
+                  },
+                  "note": {
+                    "default": "",
+                    "type": "string",
+                    "maxLength": 300
+                  },
+                  "serials": {
+                    "maxItems": 500,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 80
+                    }
+                  }
+                },
+                "required": [
+                  "to"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Move an order to its next step. Stock and accounts follow.",
+        "tags": [
+          "Manage",
+          "tenant"
+        ]
+      }
+    },
+    "/v1/orders/{id}/collect": {
+      "post": {
+        "operationId": "ManageController_collect",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Record that the delivery handed over the money",
+        "tags": [
+          "Manage",
+          "tenant"
+        ]
+      }
+    },
+    "/v1/live": {
+      "get": {
+        "operationId": "ManageController_live",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Wait for new orders and alerts",
+        "tags": [
+          "Manage",
+          "tenant"
+        ]
+      }
+    },
+    "/v1/store-settings": {
+      "get": {
+        "operationId": "ManageController_store",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Template, texts and publication",
+        "tags": [
+          "Manage",
+          "tenant"
+        ]
+      },
+      "put": {
+        "operationId": "ManageController_saveStore",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "themeKey": {
+                    "type": "string",
+                    "maxLength": 40
+                  },
+                  "isPublished": {
+                    "type": "boolean"
+                  },
+                  "heroTitle": {
+                    "default": "",
+                    "type": "string",
+                    "maxLength": 120
+                  },
+                  "heroText": {
+                    "default": "",
+                    "type": "string",
+                    "maxLength": 300
+                  },
+                  "storeMessage": {
+                    "default": "",
+                    "type": "string",
+                    "maxLength": 160
+                  },
+                  "returnPolicy": {
+                    "default": "",
+                    "type": "string",
+                    "maxLength": 4000
+                  }
+                },
+                "required": [
+                  "themeKey",
+                  "isPublished"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "summary": "Choose a template, edit the texts, open or close the store",
+        "tags": [
+          "Manage",
+          "tenant"
+        ]
+      }
+    },
+    "/v1/onboarding": {
+      "post": {
+        "operationId": "ManageController_onboard",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "nameAr": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 120
+                  },
+                  "category": {
+                    "type": "string",
+                    "enum": [
+                      "fashion",
+                      "cosmetics",
+                      "restaurant",
+                      "cafe",
+                      "accessories",
+                      "technology",
+                      "general"
+                    ]
+                  },
+                  "themeKey": {
+                    "type": "string",
+                    "maxLength": 40
+                  },
+                  "whatsapp": {
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 40
+                  },
+                  "governorate": {
+                    "type": "string",
+                    "enum": [
+                      "baghdad",
+                      "basra",
+                      "nineveh",
+                      "erbil",
+                      "sulaymaniyah",
+                      "duhok",
+                      "halabja",
+                      "kirkuk",
+                      "anbar",
+                      "babil",
+                      "karbala",
+                      "najaf",
+                      "diyala",
+                      "wasit",
+                      "saladin",
+                      "qadisiyyah",
+                      "maysan",
+                      "dhi_qar",
+                      "muthanna"
+                    ]
+                  },
+                  "address": {
+                    "default": "",
+                    "type": "string",
+                    "maxLength": 300
+                  },
+                  "deliveryFee": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000000000
+                  },
+                  "otherFee": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000000000
+                  },
+                  "look": {
+                    "default": "pulse",
+                    "type": "string",
+                    "enum": [
+                      "pulse",
+                      "olive",
+                      "orbit",
+                      "neon",
+                      "glass"
+                    ]
+                  },
+                  "tables": {
+                    "default": 0,
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "shelves": {
+                    "default": true,
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "nameAr",
+                  "category",
+                  "themeKey",
+                  "governorate",
+                  "deliveryFee",
+                  "otherFee"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "summary": "Finish the setup wizard: business, template, delivery",
+        "tags": [
+          "Manage",
+          "tenant"
+        ]
+      }
+    },
+    "/v1/workspace": {
+      "put": {
+        "operationId": "ManageController_workspace",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "category": {
+                    "type": "string",
+                    "enum": [
+                      "fashion",
+                      "cosmetics",
+                      "restaurant",
+                      "cafe",
+                      "accessories",
+                      "technology",
+                      "general"
+                    ]
+                  },
+                  "look": {
+                    "type": "string",
+                    "enum": [
+                      "pulse",
+                      "olive",
+                      "orbit",
+                      "neon",
+                      "glass"
+                    ]
+                  },
+                  "tools": {
+                    "maxItems": 7,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "tables",
+                        "kitchen",
+                        "addons",
+                        "grid",
+                        "serials",
+                        "warranty",
+                        "expiry"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "category",
+                  "look",
+                  "tools"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "summary": "Choose the look and the tools of the till and the dashboard",
+        "tags": [
+          "Manage",
+          "tenant"
+        ]
+      }
+    },
+    "/v1/zones": {
+      "get": {
+        "operationId": "ManageController_zones",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Delivery areas and fees",
+        "tags": [
+          "Manage",
+          "tenant"
+        ]
+      },
+      "put": {
+        "operationId": "ManageController_saveZone",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "governorate": {
+                    "type": "string",
+                    "enum": [
+                      "baghdad",
+                      "basra",
+                      "nineveh",
+                      "erbil",
+                      "sulaymaniyah",
+                      "duhok",
+                      "halabja",
+                      "kirkuk",
+                      "anbar",
+                      "babil",
+                      "karbala",
+                      "najaf",
+                      "diyala",
+                      "wasit",
+                      "saladin",
+                      "qadisiyyah",
+                      "maysan",
+                      "dhi_qar",
+                      "muthanna"
+                    ]
+                  },
+                  "city": {
+                    "default": "",
+                    "type": "string",
+                    "maxLength": 80
+                  },
+                  "district": {
+                    "default": "",
+                    "type": "string",
+                    "maxLength": 80
+                  },
+                  "estimatedDays": {
+                    "default": "",
+                    "type": "string",
+                    "maxLength": 60
+                  },
+                  "fee": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000000000
+                  },
+                  "minOrder": {
+                    "default": 0,
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000000000
+                  },
+                  "freeFrom": {
+                    "nullable": true,
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000000000
+                  },
+                  "isActive": {
+                    "default": true,
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "governorate",
+                  "fee"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "summary": "Add an area, or change the one with the same place",
+        "tags": [
+          "Manage",
+          "tenant"
+        ]
+      }
+    },
+    "/v1/zones/{id}": {
+      "delete": {
+        "operationId": "ManageController_removeZone",
+        "parameters": [],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "summary": "Stop delivering to an area",
+        "tags": [
+          "Manage",
+          "tenant"
+        ]
+      }
+    },
+    "/v1/expenses": {
+      "get": {
+        "operationId": "ManageController_expenses",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Expenses, newest first",
+        "tags": [
+          "Manage",
+          "tenant"
+        ]
+      },
+      "post": {
+        "operationId": "ManageController_addExpense",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "categoryId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "amount": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000000000
+                  },
+                  "spentOn": {
+                    "type": "string",
+                    "format": "date",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                  },
+                  "description": {
+                    "default": "",
+                    "type": "string",
+                    "maxLength": 300
+                  },
+                  "fromRegister": {
+                    "default": false,
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "categoryId",
+                  "amount",
+                  "spentOn"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Record an expense, paid from the safe or from your open drawer",
+        "tags": [
+          "Manage",
+          "tenant"
+        ]
+      }
+    },
+    "/v1/reports": {
+      "get": {
+        "operationId": "ManageController_report",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Sales, profit and loss, stock value and debts for a period",
+        "tags": [
+          "Manage",
+          "tenant"
+        ]
+      }
+    },
+    "/v1/store/by-host/{host}": {
+      "get": {
+        "operationId": "StoreController_byHost",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Which shop a verified web address belongs to",
+        "tags": [
+          "Store",
+          "public"
+        ]
+      }
+    },
+    "/v1/store/{slug}": {
+      "get": {
+        "operationId": "StoreController_info",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Shop name, contact, template and categories",
+        "tags": [
+          "Store",
+          "public"
+        ]
+      }
+    },
+    "/v1/store/{slug}/products": {
+      "get": {
+        "operationId": "StoreController_products",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Browse and search",
+        "tags": [
+          "Store",
+          "public"
+        ]
+      }
+    },
+    "/v1/store/{slug}/products/{id}": {
+      "get": {
+        "operationId": "StoreController_product",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "One product",
+        "tags": [
+          "Store",
+          "public"
+        ]
+      }
+    },
+    "/v1/store/{slug}/quote": {
+      "post": {
+        "operationId": "StoreController_quote",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "lines": {
+                    "maxItems": 100,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "variantId": {
+                          "type": "string",
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        },
+                        "quantity": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 999
+                        },
+                        "addons": {
+                          "default": [],
+                          "maxItems": 30,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "format": "uuid",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                          }
+                        }
+                      },
+                      "required": [
+                        "variantId",
+                        "quantity"
+                      ]
+                    }
+                  },
+                  "governorate": {
+                    "type": "string",
+                    "enum": [
+                      "baghdad",
+                      "basra",
+                      "nineveh",
+                      "erbil",
+                      "sulaymaniyah",
+                      "duhok",
+                      "halabja",
+                      "kirkuk",
+                      "anbar",
+                      "babil",
+                      "karbala",
+                      "najaf",
+                      "diyala",
+                      "wasit",
+                      "saladin",
+                      "qadisiyyah",
+                      "maysan",
+                      "dhi_qar",
+                      "muthanna"
+                    ]
+                  },
+                  "city": {
+                    "default": "",
+                    "type": "string",
+                    "maxLength": 80
+                  },
+                  "district": {
+                    "default": "",
+                    "type": "string",
+                    "maxLength": 80
+                  }
+                },
+                "required": [
+                  "lines"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Price a cart, with delivery once the area is known",
+        "tags": [
+          "Store",
+          "public"
+        ]
+      }
+    },
+    "/v1/store/{slug}/orders": {
+      "post": {
+        "operationId": "StoreController_order",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "lines": {
+                    "minItems": 1,
+                    "maxItems": 100,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "variantId": {
+                          "type": "string",
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        },
+                        "quantity": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 999
+                        },
+                        "addons": {
+                          "default": [],
+                          "maxItems": 30,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "format": "uuid",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                          }
+                        }
+                      },
+                      "required": [
+                        "variantId",
+                        "quantity"
+                      ]
+                    }
+                  },
+                  "idempotencyKey": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "expectedTotal": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000000000
+                  },
+                  "fullName": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 120
+                  },
+                  "phone": {
+                    "type": "string",
+                    "maxLength": 40
+                  },
+                  "phoneAlt": {
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 40
+                  },
+                  "governorate": {
+                    "type": "string",
+                    "enum": [
+                      "baghdad",
+                      "basra",
+                      "nineveh",
+                      "erbil",
+                      "sulaymaniyah",
+                      "duhok",
+                      "halabja",
+                      "kirkuk",
+                      "anbar",
+                      "babil",
+                      "karbala",
+                      "najaf",
+                      "diyala",
+                      "wasit",
+                      "saladin",
+                      "qadisiyyah",
+                      "maysan",
+                      "dhi_qar",
+                      "muthanna"
+                    ]
+                  },
+                  "city": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 80
+                  },
+                  "district": {
+                    "default": "",
+                    "type": "string",
+                    "maxLength": 80
+                  },
+                  "street": {
+                    "default": "",
+                    "type": "string",
+                    "maxLength": 160
+                  },
+                  "landmark": {
+                    "default": "",
+                    "type": "string",
+                    "maxLength": 160
+                  },
+                  "notes": {
+                    "default": "",
+                    "type": "string",
+                    "maxLength": 500
+                  },
+                  "website": {
+                    "default": "",
+                    "type": "string",
+                    "maxLength": 0
+                  }
+                },
+                "required": [
+                  "lines",
+                  "idempotencyKey",
+                  "expectedTotal",
+                  "fullName",
+                  "phone",
+                  "governorate",
+                  "city"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Place an order, paid in cash on delivery",
+        "tags": [
+          "Store",
+          "public"
+        ]
+      }
+    },
+    "/v1/store/{slug}/track/{token}": {
+      "get": {
+        "operationId": "StoreController_track",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Follow an order with the private link given at checkout",
+        "tags": [
+          "Store",
+          "public"
+        ]
+      }
+    },
+    "/v1/store/{slug}/events": {
+      "post": {
+        "operationId": "StoreController_event",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "page_view",
+                      "product_view",
+                      "add_to_cart",
+                      "checkout_start"
+                    ]
+                  },
+                  "session": {
+                    "type": "string",
+                    "minLength": 16,
+                    "maxLength": 64
+                  },
+                  "subjectId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "source": {
+                    "default": "",
+                    "type": "string",
+                    "maxLength": 60
+                  }
+                },
+                "required": [
+                  "kind",
+                  "session"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "summary": "Count a visit. The visitor id is random, stays in their browser, and is stored hashed.",
+        "tags": [
+          "Store",
+          "public"
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "Business platform API",
+    "description": "Requests that change data need the session cookie, an allowed Origin, and the x-csrf-token value returned by /me.",
+    "version": "0.1.0",
+    "contact": {}
+  },
+  "tags": [],
+  "servers": [],
+  "components": {
+    "schemas": {}
+  }
+}
