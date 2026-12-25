@@ -9,7 +9,7 @@ import { chownSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'n
 import { join } from 'node:path'
 import { setTimeout as wait } from 'node:timers/promises'
 import { bootstrap, migrate } from '../../../packages/database/src/admin.ts'
-import { startGateway } from '../src/gateway.ts'
+import { loadLanding, startGateway } from '../src/gateway.ts'
 
 // Visitors reach only the gateway. The apps listen on the inside.
 const USER = 1000, OPEN = [3000, 3001, 3002, 3003, 3004], WEB = { admin: 3101, dashboard: 3102, pos: 3103, storefront: 3104 } as const
@@ -75,7 +75,7 @@ async function start(): Promise<void> {
   for (const [app, port] of Object.entries(WEB)) children.push(run(join(root, 'web', app), [`apps/${app}/server.js`], {
     PORT: String(port), HOSTNAME: '0.0.0.0', NEXT_TELEMETRY_DISABLED: '1', API_INTERNAL_URL: 'http://127.0.0.1:4000', PLATFORM_BASE_DOMAIN: domain, CLIENT_IP_HEADER: env.CLIENT_IP_HEADER ?? (onRailway ? 'x-real-ip' : ''),
   }))
-  startGateway({ staffHost: new URL(staff).host, ...WEB }, [...new Set([...OPEN, Number(env.PORT) || 3000])])
+  startGateway({ staffHost: new URL(staff).host, ...WEB }, [...new Set([...OPEN, Number(env.PORT) || 3000])], loadLanding(join(root, 'landing'), staff, store, env.PLATFORM_BASE_DOMAIN?.trim() || null, env.SALES_WHATSAPP))
   // If one part stops, stop all of them, so the host restarts the service instead of leaving it half alive.
   let stopping = false
   const end = (code: number) => { if (stopping) return; stopping = true; for (const c of children) c.kill('SIGTERM'); setTimeout(() => process.exit(code), 8_000).unref(); void Promise.all(children.filter((c) => c.exitCode === null && !c.signalCode).map((c) => new Promise<void>((r) => c.once('exit', () => r())))).then(() => process.exit(code)) }

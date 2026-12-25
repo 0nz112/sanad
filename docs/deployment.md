@@ -37,6 +37,7 @@ Rate limits depend on the visitor's real address. The web apps must sit behind a
 - The two long-lived keys are made on first start and kept in `/data/keys.json`, readable by root only. Database passwords are derived from them. Losing the volume resets staff authenticators, so keep a copy.
 - If one part stops, all stop and Railway restarts the service.
 - Run one replica only.
+- The public front page is plain files in `apps/landing/public`, served by the gateway on `PLATFORM_BASE_DOMAIN`, on `www`, and at the root of `STORE_URL`. It has its own strict content policy, asks nothing of visitors and stores only the chosen language. `SALES_WHATSAPP` adds the contact button. The nine-service version and the private server do not serve it yet.
 - Two public addresses are enough, because some Railway plans allow no more per service. `ONE_SITE=1` at build time puts the till under `/pos` and the platform admin under `/admin` of the staff address. `apps/api/src/gateway.ts` picks the app from the host name, so any of the open ports serves both addresses.
 - Shops keep an address of their own: what merchants write must never share an origin with staff sessions. The platform admin does share one with the merchant dashboard here, so sign in to `/admin` in a separate browser profile, or use the nine-service version, where each has its own.
 - The dashboard and the till share one sign-in per browser: signing in to the till as someone else replaces the dashboard's sign-in there.

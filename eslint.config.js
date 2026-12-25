@@ -1,7 +1,7 @@
 import tseslint from 'typescript-eslint'
 
 export default tseslint.config(
-  { ignores: ['.railway', '**/dist', '**/.next', '**/node_modules', '**/*.gen.ts', '**/next-env.d.ts', '**/*.mjs', 'eslint.config.js', 'vitest.config.ts', '**/public/**'] },
+  { ignores: ['.railway', 'apps/landing/public', '**/dist', '**/.next', '**/node_modules', '**/*.gen.ts', '**/next-env.d.ts', '**/*.mjs', 'eslint.config.js', 'vitest.config.ts', '**/public/**'] },
   ...tseslint.configs.recommendedTypeChecked,
   {
     languageOptions: { parserOptions: { projectService: true, tsconfigRootDir: import.meta.dirname } },

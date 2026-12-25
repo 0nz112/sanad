@@ -1,0 +1,4 @@
+{ "id": "/", "name": "سند", "short_name": "سند", "lang": "ar", "dir": "rtl", "start_url": "/?app", "scope": "/", "display": "standalone", "background_color": "#101010", "theme_color": "#101010",
+  "description": "كاشير ومخزون ومتجر إلكتروني لمحلات العراق",
+  "icons": [{ "src": "/_landing/icon-192.png", "sizes": "192x192", "type": "image/png" }, { "src": "/_landing/icon-512.png", "sizes": "512x512", "type": "image/png" }, { "src": "/_landing/icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }],
+  "shortcuts": [{ "name": "الكاشير", "url": "/open/pos", "icons": [{ "src": "/_landing/icon-192.png", "sizes": "192x192" }] }, { "name": "لوحة الإدارة", "url": "/open/app", "icons": [{ "src": "/_landing/icon-192.png", "sizes": "192x192" }] }] }

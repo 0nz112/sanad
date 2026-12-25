@@ -8,7 +8,7 @@ import type { ReactNode } from 'react'
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = readLocale((await cookies()).get('locale')?.value)
-  return { title: translate(locale, 'app.pos'), robots: { index: false, follow: false }, manifest: `${BASE}/manifest.webmanifest`, appleWebApp: { capable: true, title: 'سند', statusBarStyle: 'black' }, icons: { apple: `${BASE}/icon-192.png` } }
+  return { title: translate(locale, 'app.pos'), robots: { index: false, follow: false }, manifest: `${BASE}/manifest.webmanifest`, appleWebApp: { capable: true, title: 'سند', statusBarStyle: 'black' }, icons: { icon: `${BASE}/icon.svg`, apple: `${BASE}/icon-192.png` } }
 }
 export const viewport: Viewport = { themeColor: '#101010', width: 'device-width', initialScale: 1 }
 export default async function Layout({ children }: { children: ReactNode }) {

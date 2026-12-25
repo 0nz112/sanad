@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>سند: كاشير ومخزون ومتجر إلكتروني لمحلات العراق</title>
+<meta name="description" content="سند منصة واحدة للكاشير والمخزون والمتجر الإلكتروني، مبنية لمحلات العراق. تعمل على الهاتف والتابلت والحاسوب.">
+<meta name="theme-color" content="#101010">
+<meta property="og:title" content="لكل بيعة سند">
+<meta property="og:description" content="كاشير ومخزون ومتجر إلكتروني في منصة واحدة، مبنية لمحلات العراق.">
+<meta property="og:image" content="_landing/icon-512.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="سند">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="manifest" href="_landing/app.webmanifest">
+<link rel="icon" href="_landing/icon-192.png">
+<link rel="apple-touch-icon" href="_landing/icon-192.png">
+<link rel="preload" href="_landing/fonts/kufam-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="_landing/style.css">
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+  <symbol id="logo" viewBox="45.7 36.2 311.9 126"><path fill="currentColor" d="M52.4 74.4H117C133.500 74.4 144.5 86 144.5 103V130H152C160.500 130 164.400 126 164.4 118V77.600H201.700V130H225.500V74H258.900V130H274.700V74H308V130H323.700V74H357.600V145C357.600 156 351 162.200 340 162.200H185.600V153C181.500 158 176 162.200 167 162.200H45.700V130H97C104.500 130 107.800 126.500 107.800 119V109.500H115.300L100.500 94.400L84 109.500H90.300C90.300 115.500 87.500 118.700 81 118.700H52.400Z"/><path fill="#ff4800" d="M164.400 36.200H201.700V72.900H164.400Z"/></symbol>
+</defs></svg>
+<a class="skip" href="#till" data-en="Skip to content">انتقل إلى المحتوى</a>
+
+<header class="top">
+  <a class="mark" href="#top" aria-label="سند"><svg><use href="#logo"/></svg></a>
+  <nav aria-label="أقسام الصفحة" data-en-label="Page sections">
+    <a href="#till" data-en="Try it">جرّب الكاشير</a>
+    <a href="#looks" data-en="Looks">الأشكال</a>
+    <a href="#trip" data-en="Online orders">طلبات الإنترنت</a>
+    <a href="#install" data-en="Install">التثبيت</a>
+  </nav>
+  <button class="lang" type="button" id="lang" lang="en">English</button>
+</header>
+
+<main id="top">
+<section class="hero">
+  <canvas id="light" aria-hidden="true"></canvas>
+  <div class="lamp" id="lamp"><svg aria-hidden="true"><use href="#logo"/></svg></div>
+  <div class="say">
+    <h1 data-en="Every sale, backed.">لكل بيعة سند</h1>
+    <p data-en="Till, stock and online store in one platform, built for shops in Iraq. It runs on the phone, tablet or computer you already have.">كاشير ومخزون ومتجر إلكتروني في منصة واحدة، مبنية لمحلات العراق. تعمل على الهاتف أو التابلت أو الحاسوب الذي عندك.</p>
+    <div class="go">
+      <a class="btn hot" href="__APP_URL__/pos" data-en="Open the till">دخول الكاشير</a>
+      <a class="btn" href="__APP_URL__" data-en="Open management">دخول لوحة الإدارة</a>
+    </div>
+    <button class="plain" type="button" data-install data-en="Install Sanad as an app">ثبّت سند كتطبيق</button>
+  </div>
+</section>
+
+<section class="counter" id="till" aria-labelledby="till-h">
+  <div class="lead">
+    <h2 id="till-h" data-en="Ring up a sale yourself">بِع بنفسك الآن</h2>
+    <p data-en="Pick your trade, tap a few goods, then take the money. The receipt prints what that trade needs.">اختر تجارتك، واضغط على المنتجات، ثم حصّل المبلغ. الوصل يطبع ما تحتاجه تجارتك بالذات.</p>
+  </div>
+  <div class="trades" role="group" aria-label="نوع التجارة" data-en-label="Trade" id="trades"></div>
+  <div class="bench" id="bench">
+    <div class="screen">
+      <div class="shopbar"><b id="shop"></b><span id="tool"></span></div>
+      <div class="goods" id="goods"></div>
+      <div class="ticket">
+        <h3 data-en="Bill">الفاتورة</h3>
+        <ul id="lines"></ul>
+        <p class="empty" id="empty" data-en="Tap an item to scan it">اضغط على منتج لمسحه</p>
+        <button class="charge" type="button" id="charge"></button>
+      </div>
+    </div>
+    <div class="printer">
+      <div class="slot"></div>
+      <div class="feed"><div class="paper" id="paper" aria-live="polite"></div></div>
+    </div>
+  </div>
+  <p class="note" data-en="A demo with sample shops and prices. Nothing is saved.">نموذج للتجربة بمحلات وأسعار افتراضية، ولا يُحفظ منه شيء.</p>
+</section>
+
+<section class="looks" id="looks" aria-labelledby="looks-h">
+  <div class="lead">
+    <h2 id="looks-h" data-en="Five looks for one shop">محل واحد، وخمسة أشكال</h2>
+    <p data-en="Your store, your till and your dashboard wear the same look, and you can change it whenever you like. There are 21 more store templates.">متجرك والكاشير ولوحة الإدارة يلبسون الشكل نفسه، وتغيّره متى شئت. ومعها 21 قالباً آخر للمتجر.</p>
+  </div>
+  <div class="stage" id="stage">
+    <div class="desk"><img id="desk" width="1280" height="800" alt="" loading="lazy"><img class="next" id="desk2" width="1280" height="800" alt="" loading="lazy"></div>
+    <div class="phone"><img id="phone" width="390" height="800" alt="" loading="lazy"><img class="next" id="phone2" width="390" height="800" alt="" loading="lazy"></div>
+    <i class="beam"></i>
+  </div>
+  <div class="pick">
+    <div class="names" role="group" aria-label="الشكل" data-en-label="Look" id="names"></div>
+    <p id="lookline"></p>
+    <a class="btn" id="live" href="#" target="_blank" rel="noopener" data-en="Browse this store">تصفّح هذا المتجر</a>
+  </div>
+</section>
+
+<section class="trip" id="trip" aria-labelledby="trip-h">
+  <div class="lead">
+    <h2 id="trip-h" data-en="An order, from their sofa to your drawer">الطلب من بيت الزبون إلى درجك</h2>
+    <p data-en="Your store opens at an address of its own. Customers pay cash on delivery.">متجرك يفتح على عنوان خاص به، والزبون يدفع نقداً عند الاستلام.</p>
+  </div>
+  <ol class="road" id="road">
+    <li><b data-en="They order">يطلب الزبون</b><span data-en="From a phone, with no account and no app.">من هاتفه، دون حساب ودون تطبيق.</span></li>
+    <li><b data-en="You hear it">تسمع التنبيه</b><span data-en="The order rings on your dashboard. You confirm it.">يرنّ الطلب في لوحتك، فتؤكده.</span></li>
+    <li><b data-en="You pack it">تجهّزه</b><span data-en="Stock goes down by itself.">وينقص المخزون وحده.</span></li>
+    <li><b data-en="It leaves">يخرج للتوصيل</b><span data-en="The customer follows it on a page of their own.">والزبون يتابعه من صفحة خاصة به.</span></li>
+    <li><b data-en="You are paid">تستلم المبلغ</b><span data-en="It lands in your reports with the till's sales.">فيدخل تقاريرك مع مبيعات المحل.</span></li>
+  </ol>
+</section>
+
+<section class="roll" id="more" aria-labelledby="more-h">
+  <div class="lead"><h2 id="more-h" data-en="What is on the label">المكتوب على الملصق</h2></div>
+  <ul class="labels" id="labels">
+    <li class="wide"><b data-en="Sells without internet">يبيع دون إنترنت</b><span data-en="If the line drops, the till carries on and sends the sales when it returns.">إذا انقطع الخط يكمل الكاشير البيع، ويرسل الفواتير عند عودته.</span></li>
+    <li><b data-en="Barcodes">باركود</b><span data-en="Scan with a reader or the phone's camera, and print your own labels.">امسحه بالقارئ أو كاميرا الهاتف، واطبع ملصقاتك.</span></li>
+    <li><b data-en="Receipts">وصولات</b><span data-en="With your name, your number and what your trade needs.">باسمك ورقمك وما تحتاجه تجارتك.</span></li>
+    <li><b data-en="Cash drawer">درج النقد</b><span data-en="Every shift opens and closes with a count.">كل وردية تُفتح وتُغلق بعدّ النقد.</span></li>
+    <li><b data-en="Returns">إرجاع</b><span data-en="The money and the stock both go back.">يرجع المبلغ ويرجع المخزون معه.</span></li>
+    <li class="wide"><b data-en="Each person sees their own work">كل موظف يرى عمله فقط</b><span data-en="You choose what the cashier, the cook and the manager may open.">أنت تحدد ما يفتحه البائع والطباخ والمدير.</span></li>
+    <li><b data-en="Reports">تقارير</b><span data-en="Sales, expenses and profit.">المبيعات والمصاريف والربح.</span></li>
+    <li><b data-en="Two languages">لغتان</b><span data-en="Arabic and English, one tap apart.">عربي وإنكليزي بضغطة واحدة.</span></li>
+  </ul>
+</section>
+
+<section class="install" id="install" aria-labelledby="install-h">
+  <div class="lead">
+    <img class="icon" src="_landing/icon-512.png" width="112" height="112" alt="">
+    <h2 id="install-h" data-en="Keep Sanad on your home screen">سند على شاشتك الرئيسية</h2>
+    <p data-en="It opens like any app, with the till and management one tap away. No app store needed.">يفتح مثل أي تطبيق، والكاشير والإدارة على بُعد ضغطة. لا تحتاج إلى متجر تطبيقات.</p>
+    <button class="btn hot" type="button" data-install data-en="Install now">ثبّته الآن</button>
+    <p class="said" id="said" role="status"></p>
+  </div>
+  <div class="how">
+    <div data-os="android"><h3 data-en="Android">أندرويد</h3><p data-en="In Chrome, open the ⋮ menu, then Install app.">في Chrome افتح القائمة ⋮ ثم اختر «تثبيت التطبيق».</p></div>
+    <div data-os="ios"><h3 data-en="iPhone and iPad">آيفون وآيباد</h3><p data-en="In Safari, tap Share, then Add to Home Screen.">في Safari اضغط زر المشاركة، ثم «إضافة إلى الشاشة الرئيسية».</p></div>
+    <div data-os="desktop"><h3 data-en="Computer">الحاسوب</h3><p data-en="In Chrome or Edge, press the install icon in the address bar.">في Chrome أو Edge اضغط رمز التثبيت في شريط العنوان.</p></div>
+  </div>
+</section>
+
+<section class="doors" id="doors" aria-labelledby="doors-h">
+  <h2 id="doors-h" data-en="Which door is yours?">أي باب بابك؟</h2>
+  <div class="pair">
+    <a class="door" href="__APP_URL__/pos"><span class="frame"><i class="inside"></i><i class="leaf"></i></span><i class="spill"></i><b data-en="Till">الكاشير</b><small data-en="For selling and the kitchen">للبيع وشاشة المطبخ</small></a>
+    <a class="door" href="__APP_URL__"><span class="frame"><i class="inside"></i><i class="leaf"></i></span><i class="spill"></i><b data-en="Management">لوحة الإدارة</b><small data-en="For the owner and the team">لصاحب المحل وفريقه</small></a>
+  </div>
+  <p class="join"><span data-en="No account yet? Accounts are opened by the Sanad team.">ليس لديك حساب بعد؟ الحسابات يفتحها فريق سند.</span> <a class="btn" id="whatsapp" href="__WHATSAPP__" rel="noopener" data-en="Message us on WhatsApp">راسلنا على واتساب</a></p>
+</section>
+</main>
+
+<footer><svg aria-hidden="true"><use href="#logo"/></svg><span data-en="Sanad, for shops in Iraq">سند، لمحلات العراق</span></footer>
+
+<div class="dock" aria-label="الدخول" data-en-label="Sign in" role="navigation"><a class="btn hot" href="__APP_URL__/pos" data-en="Till">الكاشير</a><a class="btn" href="__APP_URL__" data-en="Management">لوحة الإدارة</a></div>
+<script src="_landing/light.js"></script>
+<script src="_landing/main.js"></script>
+</body>
+</html>
